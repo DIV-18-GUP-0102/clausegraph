@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clausegraph"
+version = "0.1.0.dev0"
+description = "Executable contract intelligence for service level agreements"
+readme = "README.md"
+license = "MIT"
+# CPython 3.15.3 is the stable baseline verified with the foundation dependencies.
+requires-python = ">=3.15.3,<3.16"
+dependencies = ["pydantic>=2,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=9,<10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
